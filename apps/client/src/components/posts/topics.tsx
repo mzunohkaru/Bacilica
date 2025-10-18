@@ -1,6 +1,6 @@
 'use client'
 
-import { madimiOne } from '@/app/fonts/googleFonts'
+import { largeFont } from '@/app/fonts/googleFonts'
 import React from 'react'
 import TopicPost from './topicPost'
 
@@ -134,7 +134,7 @@ const Topics = (props: { posts: TopicsPropType[] }) => {
   return (
     <section className='w-[100vw]'>
       <h1
-        className={`topics-title mb-3 underline ${madimiOne.className} px-[3vw] py-[1vh]`}
+        className={`topics-title mb-3 underline ${largeFont.className} px-[3vw] py-[1vh]`}
       >
         topics
       </h1>

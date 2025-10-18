@@ -3,7 +3,7 @@ import React, { forwardRef } from 'react'
 import { XCircleIcon } from '@heroicons/react/24/solid'
 import { Button, ButtonPropType } from './Button'
 import { useRouter } from 'next/navigation'
-import { madimiOne } from '@/app/fonts/googleFonts'
+import { largeFont } from '@/app/fonts/googleFonts'
 
 type ModalProps = {
   onClose: () => void
@@ -56,7 +56,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
         </button>
         <section className='w-[50%] flex flex-col justify-center items-center'>
           <XCircleIcon className='size-40' />
-          <p className={`text-xl text-black my-8 ${madimiOne.className}`}>
+          <p className={`text-xl text-black my-8 ${largeFont.className}`}>
             Get Started
           </p>
           {buttonProps.map((props, index) => (

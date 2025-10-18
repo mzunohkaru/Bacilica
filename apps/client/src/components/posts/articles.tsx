@@ -4,7 +4,7 @@ import React from 'react'
 import ArticlePost, {
   ArticlePostPropsType,
 } from '@/components/posts/articlePost'
-import { madimiOne } from '@/app/fonts/googleFonts'
+import { largeFont } from '@/app/fonts/googleFonts'
 
 export type ArticlePropType = {
   categoryList: string[]
@@ -27,15 +27,15 @@ const Article = (props: ArticlePropType) => {
   return (
     <div className='px-[3vw] py-[3vh]'>
       <section
-        className={`header-section w-full h-full flex flex-row justify-between items-end py-[1vw] ${madimiOne.className}`}
+        className={`header-section w-full h-full flex flex-row justify-between items-end py-[1vw] ${largeFont.className}`}
       >
         <div className='flex flex-row items-end'>
-          <h1 className='underline'>articles</h1>
+          <h1 className='underline'>Portfolio</h1>
           <div className='text-xl space-x-3 mx-3'>
             {props.categoryList.map((category, index) => (
               <button
                 key={index}
-                className={`px-3 text-3xl cursor-pointer group ${madimiOne.className}`}
+                className={`px-3 text-3xl cursor-pointer group ${largeFont.className}`}
                 onClick={() => handleCategoryClick(category)}
               >
                 {category}
@@ -48,7 +48,7 @@ const Article = (props: ArticlePropType) => {
           {trends.map((trend, index) => (
             <button
               key={index}
-              className={`px-3 text-xl group ${madimiOne.className}`}
+              className={`px-3 text-xl group ${largeFont.className}`}
               onClick={() => handleTrendClick(trend)}
             >
               {trend}

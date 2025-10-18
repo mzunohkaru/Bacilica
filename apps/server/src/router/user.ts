@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { zValidator } from '@hono/zod-validator'
 
 import prisma from '@repo/database'
-import { UserRequest } from '@repo/schema/src/server'
+import { CreateUserRequest, GetUserRequest } from '@repo/schema/src/server'
 import { UserDTO } from '@repo/schema/src/DTO/user/user-DTO'
 import {
   HttpStatusCode,
@@ -15,7 +15,7 @@ import { generateInvitationToken } from '@/utils/token'
 const app = new Hono()
   .post(
     '/create-user',
-    zValidator('json', UserRequest, (result, c) => {
+    zValidator('json', CreateUserRequest, (result, c) => {
       if (!result.success) {
         console.log(result.error)
         return c.json({ message: result.error }, HttpStatusCode.BAD_REQUEST)
@@ -55,9 +55,23 @@ const app = new Hono()
       return c.json(res, HttpStatusCode.CREATED)
     },
   )
+  .post('/get-user', zValidator('json', GetUserRequest, (result, c) => {
+    if (!result.success) {
+      console.log(result.error)
+      return c.json({ message: result.error }, HttpStatusCode.BAD_REQUEST)
+    }
+      return
+    }),
+    async c => {
+      const { uid } = c.req.valid('json')
+      const user = await prisma.users.findUnique({
+        where: { uid },
+      })
+      return c.json(user, HttpStatusCode.OK)
+  })
   .put(
     '/update-user-type',
-    zValidator('json', UserRequest, (result, c) => {
+    zValidator('json', CreateUserRequest, (result, c) => {
       if (!result.success) {
         return c.json({ message: result.error }, HttpStatusCode.BAD_REQUEST)
       }

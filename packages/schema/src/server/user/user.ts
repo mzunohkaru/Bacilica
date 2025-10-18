@@ -1,6 +1,6 @@
 import z from 'zod'
 
-export const UserRequest = z.object({
+export const CreateUserRequest = z.object({
   uid: z.string().uuid(),
   userName: z.string(),
   avatarUrl: z.string().nullish(),
@@ -15,4 +15,10 @@ export const UserRequest = z.object({
   githubUrl: z.string().nullish(),
 })
 
-export type UserRequest = z.infer<typeof UserRequest>
+export type CreateUserRequest = z.infer<typeof CreateUserRequest>
+
+export const GetUserRequest = z.object({
+  uid: z.string().uuid(),
+})
+
+export type GetUserRequest = z.infer<typeof GetUserRequest>

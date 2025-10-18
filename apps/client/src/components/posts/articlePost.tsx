@@ -2,6 +2,7 @@ import Image from 'next/image'
 import React from 'react'
 import { BookmarkIcon } from '@heroicons/react/24/outline'
 import { HeartIcon } from '@heroicons/react/24/outline'
+import { AspectRatio } from '@radix-ui/react-aspect-ratio'
 
 export type ArticlePostPropsType = {
   thumbnailPath: string
@@ -14,13 +15,11 @@ export type ArticlePostPropsType = {
 const ArticlePost = (props: ArticlePostPropsType) => {
   return (
     <div className='article-post-container flex flex-row border-none rounded-xl bg-gradient-to-b from-[#D2D2D233] to-[#D0D0D073]'>
-      <Image
-        src={props.thumbnailPath}
-        alt='post image'
-        height={300}
-        width={300}
-        className='m-4 object-cover'
-      />
+      <div className="w-[450px]">
+            <AspectRatio ratio={16 / 9}>
+              <img src={props.thumbnailPath} alt="Image" className="rounded-md object-cover" />
+            </AspectRatio>
+          </div>
       <section className='content-section w-full flex flex-col justify-start items-center my-4 text-lg'>
         <p className='title text-xl self-start'>{props.title}</p>
         <p className='content flex flex-grow flex-row items-center'>

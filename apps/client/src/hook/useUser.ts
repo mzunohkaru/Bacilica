@@ -1,13 +1,14 @@
 import useSWRMutation from 'swr/mutation'
 
 import { getFetcher, postFetcher } from '@/lib/fetch'
-import type { UserResponse } from '@repo/schema'
+import type { GetUserRequest } from '@repo/schema/src/server'
+import type { UserDTO } from '@repo/schema/src/DTO'
 
 const url = 'http://localhost:3000/api/users'
 
 const fetcher = async (url: string) => {
   try {
-    const res = await getFetcher<UserResponse[]>(url)
+    const res = await getFetcher<UserDTO[]>(url)
     return res
   } catch (error) {
     console.log(error)
@@ -17,10 +18,8 @@ const fetcher = async (url: string) => {
 
 const createFetcher = async (url: string) => {
   try {
-    const res = await postFetcher<UserResponse, UserResponse>(url, {
-      id: '1',
-      name: 'John Doe',
-      email: 'john.doe@example.com',
+    const res = await postFetcher<UserDTO, GetUserRequest>(url, {
+      uid: '1',
     })
     return res
   } catch (error) {

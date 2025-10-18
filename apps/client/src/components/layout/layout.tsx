@@ -13,14 +13,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       navPath: '/posts',
     },
     {
-      title: 'QA',
-      navPath: '/questions',
-    },
-    {
-      title: 'Contacts',
-      navPath: '/contacts',
-    },
-    {
       title: 'Find Jobs',
       navPath: '/companies',
     },

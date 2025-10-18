@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { madimiOne } from '@/app/fonts/googleFonts'
+import { largeFont } from '@/app/fonts/googleFonts'
 import WorkPost, { WorkPostPropsType } from './workPost'
 
 export type WorkPropType = {
@@ -22,7 +22,7 @@ const Works = (props: WorkPropType) => {
   return (
     <div className='px-[3px] py-[3px]'>
       <section
-        className={`header-section w-full h-full flex flex-row justify-between items-end py-[1vw] ${madimiOne.className}`}
+        className={`header-section w-full h-full flex flex-row justify-between items-end py-[1vw] ${largeFont.className}`}
       >
         <div className='flex flex-row items-end'>
           <h1 className='underline'>works</h1>
